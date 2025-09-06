@@ -1,0 +1,153 @@
+/* ────────────────────────────────────────────
+   🌌 خلفية سوداء عميقة + تأثير زجاجي شفاف أنيق
+   ──────────────────────────────────────────── */
+
+body {
+    background: #0a0a0f;
+    color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    position: relative;
+    background: radial-gradient(circle at 50% 50%, rgba(15, 15, 25, 0.9) 0%, rgba(5, 5, 15, 1) 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* تأثير الزجاج/الأكريليك على الأقسام */
+.section {
+    background: rgba(20, 20, 35, 0.65); /* شفافية خفيفة */
+    backdrop-filter: blur(12px); /* تأثير ضبابي خلفي — مثل زجاج مايكروسوفت */
+    -webkit-backdrop-filter: blur(12px); /* دعم Safari */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin: 2rem auto;
+    max-width: 900px;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* تحسين وضوح الخطوط — بارزة وواضحة */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+p, li, input, textarea, button {
+    color: #e0e0ff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    font-weight: 500;
+}
+
+/* تأكيد وضوح النصوص في الحقول */
+input, textarea {
+    background: rgba(30, 30, 50, 0.6);
+    color: #ffffff;
+    border: 1px solid rgba(100, 150, 255, 0.3);
+    backdrop-filter: blur(5px);
+}
+
+input::placeholder, textarea::placeholder {
+    color: #a0a0c0;
+}
+
+button {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* ────────────────────────────────────────────
+   🫧 الفقاعات المتحركة (من الأسفل للأعلى — شفافة وواقعية)
+   ──────────────────────────────────────────── */
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -2;
+    background: radial-gradient(circle at center, rgba(26, 26, 46, 0.7) 0%, rgba(10, 10, 20, 1) 100%);
+}
+
+.bubble {
+    position: fixed;
+    bottom: -100px;
+    border-radius: 50%;
+    background: transparent; /* ← خلفية شفافة تمامًا */
+    box-shadow: 
+        inset 0 0 12px rgba(255, 255, 255, 0.05),   /* توهج داخلي خفيف جدًا */
+        0 0 16px rgba(255, 255, 255, 0.06);        /* توهج خارجي ناعم */
+    backdrop-filter: blur(0.5px);
+    animation: floatUp 18s linear infinite;
+    z-index: -1;
+    opacity: 0;
+    border: 1px solid rgba(255, 255, 255, 0.03); /* حدود خفيفة جدًا للإيحاء بالشكل */
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-100vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* تحسين التباين في الرسائل المحفوظة */
+#messagesList div,
+#savedResearch div,
+#analysisResult {
+    background: rgba(30, 30, 50, 0.7) !important;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(150, 180, 255, 0.2);
+}
+
+/* تأكيد وضوح الروابط */
+nav ul li a {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    font-weight: 600;
+}
+
+/* Footer أنيق */
+footer {
+    background: rgba(15, 15, 30, 0.8);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(100, 100, 150, 0.2);
+}
+/* تنسيق الصور داخل الأقسام الشفافة */
+.section img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid rgba(100, 150, 255, 0.2);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    display: block;
+    margin: 1.5rem auto; /* مسافة جيدة من النص */
+    background: rgba(15, 15, 30, 0.4); /* خلفية داكنة خفيفة داخل الإطار إن لم تكن الصورة ممتلئة */
+    overflow: hidden;
+}
+.section img {
+    /* ... الإعدادات السابقة ... */
+    filter: brightness(1.05) contrast(1.1);
+}
